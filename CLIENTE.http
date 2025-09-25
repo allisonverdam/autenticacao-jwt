@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:3333
+
+GET {{baseUrl}}/ HTTP/1.1
+
+### Register
+POST {{baseUrl}}/register HTTP/1.1
+content-type: application/json
+
+{
+    "email": "admin@g.com",
+    "name": "Admin",
+    "password": "123456"
+}
+
+
+#### Login
+# @name login
+POST {{baseUrl}}/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "admin@g.com",
+    "password": "123456"
+}
+
+#### Rota segura
+@authToken = {{login.response.body.token}}
+GET {{baseUrl}}/me HTTP/1.1
+Authorization: {{authToken}}
+
+
+
+#### Rota segura sem passar o token
+@authToken = {{login.response.body.token}}
+GET {{baseUrl}}/me HTTP/1.1
